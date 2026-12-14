@@ -1,25 +1,21 @@
 # Neural Processing Unit (NPU)
 
-The Neural Processing Unit (NPU) is designed to leverage a large language model (LLM) to generate behavior trees (BTs) and execute commands on a robot. This project aims to provide a universal framework that can adapt to any robotic infrastructure, interpret natural language commands, and convert them into actionable sequences within a ROS2 environment.
+NPU is a ROS 2 system for turning a natural-language request into a
+behavior tree that a robot can execute. For example, “Go to the inspection
+station and take a photo” describes two actions and the order in which they
+should run. The camera should trigger only after navigation succeeds.
 
-## Features
+The system has three responsibilities.
 
-- **Universal Framework:** Adaptable to any robotic infrastructure with a simple YAML configuration file.
-- **Natural Language Processing:** Uses LLMs to interpret and execute commands.
-- **Real-time Behavior Tree Generation:** Dynamically generates behavior trees based on natural language input.
-- **ROS2 Integration:** Seamlessly integrates with ROS2 for executing robot commands.
+- **Describe robot capabilities.** A YAML configuration would list the actions
+  available on a particular robot and the inputs each action accepts.
+- **Generate a behavior tree.** A large language model (LLM) would select
+  actions from that list and arrange them to satisfy the request.
+- **Execute the tree.** A ROS 2 component would validate the plan, invoke the
+  configured actions and report the outcome.
 
-## Getting Started
+| Document | Contents |
+|---|---|
+| [Architecture](docs/architecture.md) | Proposed components, example behavior tree and failure handling |
 
-### Prerequisites
 
-- **Python 3.7+**
-- **ROS2 Humble**
-- [...]
-
-### Installation
-
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/dimitris-anastasiou/npu.git
-   cd npu
