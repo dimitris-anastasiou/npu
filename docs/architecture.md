@@ -1,8 +1,7 @@
 # Proposed NPU architecture
 
-This design describes how NPU could translate a request into a behavior tree
-and use ROS 2 to execute it. See the [README](../README.md) for project status
-and the development branch.
+This design describes how NPU can translate a request into a behavior tree
+and execute it.
 
 
 ---
@@ -14,7 +13,6 @@ and the development branch.
 - [Components](#components)
 - [Example Request](#example-request)
 - [Failure Handling](#failure-handling)
-- [Open Decisions](#open-decisions)
 - [Important Notes](#important-notes)
 
 
@@ -79,18 +77,6 @@ The example gives concrete acceptance criteria for a future implementation.
 
 These cases distinguish a plan the robot cannot perform from an action that
 fails while the robot is carrying out an accepted plan.
-
-
----
-
-
-
-## Open Decisions
-
-- Which YAML fields define an action, its argument types and its ROS 2 mapping?
-- Which behavior tree format and execution library will the planner and executor share?
-- How will the executor handle cancellation, timeouts and a lost connection to a running action?
-- Which simulator and robot configuration will provide the first repeatable test?
 
 
 ---
