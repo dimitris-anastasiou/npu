@@ -1,25 +1,63 @@
 # Neural Processing Unit (NPU)
 
-The Neural Processing Unit (NPU) is designed to leverage a large language model (LLM) to generate behavior trees (BTs) and execute commands on a robot. This project aims to provide a universal framework that can adapt to any robotic infrastructure, interpret natural language commands, and convert them into actionable sequences within a ROS2 environment.
+NPU is a proposed ROS 2 system for turning a natural-language request into a
+behavior tree that a robot can execute. For example, “Go to the inspection
+station and take a photo” describes two actions and the order in which they
+should run. The camera should trigger only after navigation succeeds.
 
-## Features
+**Project status** — This repository contains the design and an [MIT license](LICENSE).
+There is no runnable ROS 2 package yet.
 
-- **Universal Framework:** Adaptable to any robotic infrastructure with a simple YAML configuration file.
-- **Natural Language Processing:** Uses LLMs to interpret and execute commands.
-- **Real-time Behavior Tree Generation:** Dynamically generates behavior trees based on natural language input.
-- **ROS2 Integration:** Seamlessly integrates with ROS2 for executing robot commands.
+The proposed system has three responsibilities.
 
-## Getting Started
+- **Describe robot capabilities.** A YAML configuration would list the actions
+  available on a particular robot and the inputs each action accepts.
+- **Generate a behavior tree.** A large language model (LLM) would select
+  actions from that list and arrange them to satisfy the request.
+- **Execute the tree.** A ROS 2 component would validate the plan, invoke the
+  configured actions and report the outcome.
 
-### Prerequisites
+| Document | Contents |
+|---|---|
+| [Architecture](docs/architecture.md) | Proposed components, example behavior tree and failure handling |
 
-- **Python 3.7+**
-- **ROS2 Humble**
-- [...]
 
-### Installation
+---
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/dimitris-anastasiou/npu.git
-   cd npu
+
+
+## Table of Contents
+
+- [Development](#development)
+- [Important Notes](#important-notes)
+
+
+---
+
+
+
+## Development
+
+Work on `dev`. To inspect the design, run these commands in a terminal with
+Git installed from the directory where you keep your repositories.
+
+```bash
+git clone --branch dev https://github.com/dimitris-anastasiou/npu.git
+cd npu
+git status --short --branch
+```
+
+The status line should show `dev` tracking `origin/dev`. Review the
+[example request](docs/architecture.md#example-request) to see how the
+proposed system would handle a command.
+
+
+---
+
+
+
+> ## IMPORTANT NOTES
+>
+> ROS 2 Humble is the original target. No ROS installation is needed to
+> review the design. Python compatibility, model requirements and robot
+> support have yet to be established.
